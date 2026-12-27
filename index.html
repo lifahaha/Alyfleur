@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alyfleur | Flower Bouquet</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #fffaf7;
+            color: #493b3b;
+        }
+
+        header {
+            background: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px #0000000a;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #b76e79;
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #493b3b;
+            margin-left: 25px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #b76e79;
+        }
+
+        .hero {
+            min-height: 450px;
+            padding: 70px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f8e8e5;
+            gap: 40px;
+        }
+
+        .hero-text {
+            flex: 1;
+            max-width: 550px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            color: #9c5965;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 420px;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px #00000020;
+        }
+
+        .btn {
+            background: #b76e79;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            text-decoration: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: #96545e;
+        }
+
+        section {
+            padding: 65px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-title h2 {
+            color: #9c5965;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #887878;
+        }
+
+        .filter-area {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .filter-btn {
+            border: 1px solid #d9a6a9;
+            background: white;
+            color: #9c5965;
+            padding: 9px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: #b76e79;
+            color: white;
+        }
+
+        .search-box {
+            display: block;
+            margin: 0 auto 30px;
+            width: 100%;
+            max-width: 350px;
+            padding: 12px 15px;
+            border: 1px solid #e4c5c5;
+            border-radius: 20px;
+            outline: none;
+        }
+
+        /* PRODUCT GRID */
+        .product-container {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 25px;
+            width: 100%;
+            align-items: stretch;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px #0000000d;
+            text-align: center;
+            padding-bottom: 20px;
+            transition: 0.3s;
+            min-width: 0;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* UKURAN FOTO DIBUAT SERAGAM */
+        .product-image {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+            background: #f8e8e5;
+        }
+
+        .product-image img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: 0.4s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-card h3 {
+            margin: 18px 10px 8px;
+            color: #684b4b;
+        }
+
+        .product-card p {
+            color: #b76e79;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .product-card button {
+            background: #b76e79;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .product-card button:hover {
+            background: #96545e;
+        }
+
+        .about {
+            background: #f8e8e5;
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        .about p {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .cart {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            max-width: 700px;
+            margin: auto;
+            box-shadow: 0 4px 15px #0000000d;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item button {
+            padding: 5px 10px;
+            border: none;
+            background: #f1d8d8;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .cart-total {
+            text-align: right;
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .checkout-btn {
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        .order-form {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px #0000000d;
+        }
+
+        .order-form input,
+        .order-form select,
+        .order-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 18px;
+            border: 1px solid #d8b5b5;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .order-form label {
+            font-weight: 600;
+        }
+
+        .order-form button {
+            width: 100%;
+        }
+
+        footer {
+            background: #9c5965;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 1000px) {
+            .product-container {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 700px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 35px;
+            }
+
+            .hero-image img {
+                height: 270px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .product-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">Alyfleur</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#products">Produk</a>
+            <a href="#about">Tentang</a>
+            <a href="#cart">Keranjang</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-text">
+            <h1>Every Flower Tells a Story</h1>
+
+            <p>
+                Hadirkan kebahagiaan melalui rangkaian bunga yang indah.
+                Temukan buket favorit untuk orang-orang tersayang di
+                Alyfleur.
+            </p>
+
+            <a href="#products" class="btn">Lihat Koleksi</a>
+        </div>
+
+        <div class="hero-image">
+            <img
+                src="https://user85668.na.imgto.link/public/20261227/5d45ffad6106fc1506d52b8c-flowers.avif"
+                alt="Beautiful Flower Bouquet">
+        </div>
+    </section>
+
+    <!-- PRODUCT SECTION -->
+    <section id="products">
+
+        <div class="section-title">
+            <h2>Our Flower Collection</h2>
+            <p>Pilih buket favoritmu untuk setiap momen spesial.</p>
+        </div>
+
+        <!-- FILTER -->
+        <div class="filter-area">
+            <button class="filter-btn active"
+                onclick="filterProduct('all', this)">Semua</button>
+
+            <button class="filter-btn"
+                onclick="filterProduct('rose', this)">Rose</button>
+
+            <button class="filter-btn"
+                onclick="filterProduct('tulip', this)">Tulip</button>
+
+            <button class="filter-btn"
+                onclick="filterProduct('lily', this)">Lily</button>
+
+            <button class="filter-btn"
+                onclick="filterProduct('sunflower', this)">Sunflower</button>
+        </div>
+
+        <!-- SEARCH -->
+        <input
+            type="text"
+            class="search-box"
+            id="searchInput"
+            placeholder="Cari nama buket..."
+            onkeyup="searchProduct()">
+
+        <!-- PRODUCT LIST -->
+        <div class="product-container" id="productList">
+
+            <div class="product-card" data-category="rose" data-name="sweet rose">
+                <div class="product-image">
+                    <img
+                        src="https://user85668.na.imgto.link/public/20261227/019c844794fc345fd224c19e-1046594400945920581.avif"
+                        alt="Sweet Rose">
+                </div>
+                <h3>Sweet Rose</h3>
+                <p>Rp85.000</p>
+                <button onclick="addToCart('Sweet Rose', 85000)">Tambah</button>
+            </div>
+
+            <div class="product-card" data-category="tulip" data-name="pink tulip">
+                <div class="product-image">
+                    <img
+                        src="https://user85668.na.imgto.link/public/20261227/1f8813507b598909f7911e39-tulip-bouquet.avif"
+                        alt="Pink Tulip">
+                </div>
+                <h3>Pink Tulip</h3>
+                <p>Rp95.000</p>
+                <button onclick="addToCart('Pink Tulip', 95000)">Tambah</button>
+            </div>
+
+            <div class="product-card" data-category="lily" data-name="white lily">
+                <div class="product-image">
+                    <img
+                        src="https://user85668.na.imgto.link/public/20261227/f8995ff1990f1bf84fd6bfab-305400418505321668.avif"
+                        alt="White Lily">
+                </div>
+                <h3>Lily</h3>
+                <p>Rp75.000</p>
+                <button onclick="addToCart('Lily', 75000)">Tambah</button>
+            </div>
+
+            <div class="product-card" data-category="lily" data-name="maroon lily">
+                <div class="product-image">
+                    <img
+                        src="https://user85668.na.imgto.link/public/20261227/38ed03d2c483082916e5d47f-marron-lily-bouquet.avif"
+                        alt="Maroon Lily">
+                </div>
+                <h3>Maroon Lily</h3>
+                <p>Rp80.000</p>
+                <button onclick="addToCart('Maroon Lily', 80000)">Tambah</button>
+            </div>
+
+            <div class="product-card" data-category="rose" data-name="romantic red">
+                <div class="product-image">
+                    <img
+                        src="https://user85668.na.imgto.link/public/20261227/e13b0e31027bf00137f491fe-876302040016089415.avif"
+                        alt="Romantic Red">
+                </div>
+                <h3>Romantic Red</h3>
+                <p>Rp120.000</p>
+                <button onclick="addToCart('Romantic Red', 120000)">Tambah</button>
+            </div>
+
+            <div class="product-card" data-category="tulip" data-name="pastel tulip">
+                <div class="product-image">
+                    <img
+                        src="https://user85668.na.imgto.link/public/20261227/ef6f7f0666ffc199b136a40b-1138003399606421366.avif"
+                        alt="Pastel Tulip">
+                </div>
+                <h3>Pastel Tulip</h3>
+                <p>Rp110.000</p>
+                <button onclick="addToCart('Pastel Tulip', 110000)">Tambah</button>
+            </div>
+
+            <div class="product-card" data-category="sunflower" data-name="happy sunflower">
+                <div class="product-image">
+                    <img
+                        src="https://user85668.na.imgto.link/public/20261227/dc1a192e3ceb42ad583d5c23-541839398939841926.avif"
+                        alt="Happy Sunflower">
+                </div>
+                <h3>Happy Sunflower</h3>
+                <p>Rp90.000</p>
+                <button onclick="addToCart('Happy Sunflower', 90000)">Tambah</button>
+            </div>
+
+            <div class="product-card" data-category="rose" data-name="pink romance">
+                <div class="product-image">
+                    <img
+                        src="https://user85668.na.imgto.link/public/20261227/a0ad64439dd82a4419b86045-444941638203103138.avif"
+                        alt="Pink Romance">
+                </div>
+                <h3>Pink Romance</h3>
+                <p>Rp105.000</p>
+                <button onclick="addToCart('Pink Romance', 105000)">Tambah</button>
+            </div>
+
+            <div class="product-card" data-category="tulip" data-name="white tulip">
+                <div class="product-image">
+                    <img
+                        src="https://user85668.na.imgto.link/public/20261227/b634513d9848f976710290aa-wedding-bouquet.avif"
+                        alt="White Tulip">
+                </div>
+                <h3>White Tulip</h3>
+                <p>Rp100.000</p>
+                <button onclick="addToCart('White Tulip', 100000)">Tambah</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+        <div class="section-title">
+            <h2>About Alyfleur</h2>
+        </div>
+
+        <p>
+            Alyfleur merupakan toko buket bunga yang menyediakan
+            berbagai pilihan rangkaian bunga untuk hadiah ulang tahun,
+            wisuda, anniversary, dan berbagai momen spesial lainnya.
+            Setiap buket dibuat dengan penuh perhatian agar dapat
+            menyampaikan perasaan melalui keindahan bunga.
+        </p>
+    </section>
+
+    <!-- SHOPPING CART -->
+    <section id="cart">
+        <div class="section-title">
+            <h2>Your Shopping Cart</h2>
+            <p>Produk yang kamu pilih akan muncul di sini.</p>
+        </div>
+
+        <div class="cart">
+            <div id="cartItems">
+                <p>Keranjang masih kosong.</p>
+            </div>
+
+            <div class="cart-total">
+                Total: <span id="totalPrice">Rp0</span>
+            </div>
+
+            <button class="btn checkout-btn" onclick="checkout()">
+                Checkout
+            </button>
+        </div>
+    </section>
+
+    <!-- CUSTOM ORDER -->
+    <section id="custom">
+        <div class="section-title">
+            <h2>Custom Your Bouquet</h2>
+            <p>Buat buket sesuai keinginanmu!</p>
+        </div>
+
+        <form class="order-form" onsubmit="submitCustomOrder(event)">
+
+            <label>Nama Pemesan</label>
+            <input
+                type="text"
+                id="customerName"
+                placeholder="Masukkan nama kamu"
+                required>
+
+            <label>Pilihan Bunga</label>
+            <select id="flowerType" required>
+                <option value="">Pilih jenis bunga</option>
+                <option>Rose</option>
+                <option>Tulip</option>
+                <option>Sunflower</option>
+                <option>Mixed Flowers</option>
+                <option>Lily</option>
+            </select>
+
+            <label>Warna Buket</label>
+            <select id="flowerColor" required>
+                <option value="">Pilih warna</option>
+                <option>Pink</option>
+                <option>White</option>
+                <option>Red</option>
+                <option>Yellow</option>
+                <option>Pastel</option>
+            </select>
+
+            <label>Catatan Tambahan</label>
+            <textarea
+                id="orderNote"
+                rows="4"
+                placeholder="Tuliskan permintaan khusus..."></textarea>
+
+            <button type="submit" class="btn">Kirim Pesanan</button>
+        </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 Alyfleur | Made with Love</p>
+        <p>Beautiful Flowers for Beautiful Moments</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        let cart = [];
+
+        function formatRupiah(number) {
+            return "Rp" + number.toLocaleString("id-ID");
+        }
+
+        // Menambahkan produk ke keranjang
+        function addToCart(name, price) {
+            let existingItem = cart.find(item => item.name === name);
+
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({
+                    name: name,
+                    price: price,
+                    quantity: 1
+                });
+            }
+
+            updateCart();
+
+            alert(name + " berhasil ditambahkan ke keranjang Alyfleur!");
+        }
+
+        // Memperbarui keranjang
+        function updateCart() {
+            let cartItems = document.getElementById("cartItems");
+            let totalPrice = 0;
+
+            cartItems.innerHTML = "";
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = "<p>Keranjang masih kosong.</p>";
+            }
+
+            cart.forEach((item, index) => {
+                let subtotal = item.price * item.quantity;
+                totalPrice += subtotal;
+
+                cartItems.innerHTML += `
+                    <div class="cart-item">
+                        <div>
+                            <strong>${item.name}</strong><br>
+                            ${formatRupiah(item.price)} x ${item.quantity}
+                        </div>
+
+                        <div>
+                            <button onclick="changeQuantity(${index}, -1)">-</button>
+                            <button onclick="changeQuantity(${index}, 1)">+</button>
+                            <button onclick="removeItem(${index})">Hapus</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            document.getElementById("totalPrice").innerText =
+                formatRupiah(totalPrice);
+        }
+
+        // Mengubah jumlah produk
+        function changeQuantity(index, amount) {
+            cart[index].quantity += amount;
+
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+
+            updateCart();
+        }
+
+        // Menghapus produk
+        function removeItem(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        // Checkout
+        function checkout() {
+            if (cart.length === 0) {
+                alert("Keranjang masih kosong!");
+                return;
+            }
+
+            let total = cart.reduce((sum, item) => {
+                return sum + item.price * item.quantity;
+            }, 0);
+
+            alert(
+                "Pesanan berhasil dibuat!\n" +
+                "Total pembayaran: " + formatRupiah(total) +
+                "\nTerima kasih sudah berbelanja di Alyfleur."
+            );
+
+            cart = [];
+            updateCart();
+        }
+
+        // Filter produk
+        function filterProduct(category, button) {
+            let products = document.querySelectorAll(".product-card");
+            let buttons = document.querySelectorAll(".filter-btn");
+
+            buttons.forEach(btn => btn.classList.remove("active"));
+            button.classList.add("active");
+
+            products.forEach(product => {
+                if (
+                    category === "all" ||
+                    product.dataset.category === category
+                ) {
+                    product.style.display = "";
+                } else {
+                    product.style.display = "none";
+                }
+            });
+
+            document.getElementById("searchInput").value = "";
+        }
+
+        // Pencarian produk
+        function searchProduct() {
+            let keyword = document.getElementById("searchInput")
+                .value.toLowerCase();
+
+            let products = document.querySelectorAll(".product-card");
+
+            products.forEach(product => {
+                let name = product.dataset.name;
+
+                if (name.includes(keyword)) {
+                    product.style.display = "";
+                } else {
+                    product.style.display = "none";
+                }
+            });
+
+            document.querySelectorAll(".filter-btn")
+                .forEach(btn => btn.classList.remove("active"));
+        }
+
+        // Form custom bouquet
+        function submitCustomOrder(event) {
+            event.preventDefault();
+
+            let name = document.getElementById("customerName").value;
+            let flower = document.getElementById("flowerType").value;
+            let color = document.getElementById("flowerColor").value;
+            let note = document.getElementById("orderNote").value;
+
+            alert(
+                "Permintaan buket berhasil dikirim!\n\n" +
+                "Nama: " + name +
+                "\nBunga: " + flower +
+                "\nWarna: " + color +
+                "\nCatatan: " + note +
+                "\nTerima kasih sudah memesan di Alyfleur."
+            );
+
+            event.target.reset();
+        }
+    </script>
+
+</body>
+</html>
